@@ -1,0 +1,97 @@
+/* Estilo exato da foto original */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Fundo cinza claro da foto */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: #333;
+    font-weight: 600;
+}
+
+/* O contêiner que segura os cards */
+.container {
+    display: flex;
+    align-items: flex-start; /* Alinha no topo */
+    gap: 20px; /* Espaço entre os cards */
+}
+
+/* Estilo base de cada card */
+.card {
+    width: 220px; /* Largura do card "encolhido" */
+    border-radius: 12px; /* Cantos arredondados */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    overflow: hidden; /* Corta o conteúdo para manter os cantos */
+    cursor: pointer;
+    
+    /* A animação de expansão */
+    transition: width 0.5s ease-in-out;
+}
+
+/* O card "ativo" ou expandido */
+.card.active {
+    width: 400px; /* Largura do card "expandido" */
+}
+
+/* Parte superior colorida */
+.card-top {
+    padding: 25px;
+    color: white;
+}
+.card-top h3 {
+    margin: 0;
+    font-size: 26px;
+}
+
+/* Cores de fundo (planas, como na foto) */
+.card.blue .card-top { background-color: #007bff; }
+.card.red .card-top  { background-color: #dc3545; }
+.card.green .card-top { background-color: #28a745; }
+
+/* Parte inferior branca com o conteúdo */
+.card-content {
+    background-color: white;
+    padding: 20px 25px;
+}
+
+.card-content h4 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    color: #333;
+}
+
+.card-content .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+/* A descrição */
+.card-content .description {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    
+    /* Mágica para esconder/mostrar */
+    margin-top: 15px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden; /* Garante que não vaze */
+    
+    /* Transição para aparecer suavemente */
+    /* O delay (0.2s) espera a largura do card aumentar primeiro */
+    transition: opacity 0.4s ease-out 0.2s, max-height 0.4s ease-out 0.2s;
+}
+
+/* Mostra a descrição quando o card está ativo */
+.card.active .card-content .description {
+    opacity: 1;
+    max-height: 100px;
+}
